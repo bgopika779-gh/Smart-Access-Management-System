@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Access Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>SAMS</h2>
+
+    <a href="dashboard.html">Dashboard</a>
+
+    <a href="#permissionsSection" id="permissionsLink">
+        Permissions
+    </a>
+
+    <a href="#profileSection" id="profileLink">
+        My Profile
+    </a>
+
+    <a href="#addSection" id="addLink">
+        Add Users
+    </a>
+
+    <a href="#userSection" id="viewLink">
+        View Users
+    </a>
+
+    <a href="#deleteSection" id="deleteLink">
+        Delete Users
+    </a>
+
+    <a href="#searchSection" id="searchLink">
+        Search Users
+    </a>
+
+    <a href="#editSection" id="editLink">
+        Edit Users
+    </a>
+    <a href="#statusSection" id="statusLink">User Status</a>
+
+    <a href="#auditSection" id="logsLink">
+        Login Activity
+    </a>
+
+    <button onclick="logout()">Logout</button>
+
+</div>
+
+
+<div class="dashboard-container">
+
+    <h1>Smart Access Management</h1>
+
+    <h2 id="welcome"></h2>
+    <h3 id="userRole"></h3>
+
+    <!-- STATISTICS -->
+
+<div class="stats-container" id="statsContainer">
+
+    <div class="stat-card" id="totalUsersCard">
+        <h3>Total Users</h3>
+        <h1 id="totalUsers">0</h1>
+    </div>
+
+    <div class="stat-card" id="activeRolesCard">
+        <h3>Active Roles</h3>
+        <h1>3</h1>
+    </div>
+
+    <div class="stat-card" id="totalLogsCard">
+        <h3>Login Logs</h3>
+        <h1 id="totalLogs">0</h1>
+    </div>
+
+</div>
+
+    <!-- PERMISSIONS -->
+
+    <div class="dashboard-card" id="permissionsSection">
+        <h2>Available Permissions</h2>
+        <div id="permissions"></div>
+    </div>
+
+    <!-- STUDENT PROFILE -->
+
+    <div class="dashboard-card" id="profileSection">
+        <h2>My Profile</h2>
+        <p id="profileName"></p>
+        <p id="profileRole"></p>
+    </div>
+
+    <!-- ADD USER -->
+
+    <div class="dashboard-card" id="addSection">
+
+        <h2>Add New User</h2>
+
+        <input type="text" id="newName"
+               placeholder="Enter User Name">
+
+        <select id="newRole">
+            <option value="Student">Student</option>
+            <option value="Staff">Staff</option>
+            <option value="Admin">Admin</option>
+        </select>
+
+        <button id="addBtn" onclick="addUser()">
+            Add User
+        </button>
+
+    </div>
+
+    <!-- VIEW USERS -->
+
+    <div class="dashboard-card" id="userSection">
+
+        <h2>All Users</h2>
+
+        <button id="viewBtn" onclick="viewUsers()">
+            View All Users
+        </button>
+
+        <div id="userList"></div>
+
+    </div>
+
+    <!-- DELETE USER -->
+
+    <div class="dashboard-card" id="deleteSection">
+
+        <h2>Delete User</h2>
+
+        <input type="text" id="deleteName"
+               placeholder="Enter User Name">
+
+        <button id="deleteBtn"
+                onclick="deleteUserByName()">
+            Delete User
+        </button>
+
+    </div>
+    
+<div class="section" id="statusSection">
+    <h2>User Status Management</h2>
+
+    <input type="text" id="statusName" placeholder="Enter User Name">
+
+    <select id="newStatus">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+    </select>
+
+    <button onclick="updateUserStatus()">Update Status</button>
+
+    <div id="statusResult"></div>
+</div>
+
+    <!-- SEARCH USER -->
+
+    <div class="dashboard-card" id="searchSection">
+
+        <h2>Search User</h2>
+
+        <input type="text" id="searchName"
+               placeholder="Enter User Name">
+
+        <button onclick="searchUser()">
+            Search User
+        </button>
+
+        <div id="searchResult"></div>
+
+    </div>
+
+    <!-- EDIT USER -->
+
+    <div class="dashboard-card" id="editSection">
+
+        <h2>Edit User Details</h2>
+
+        <input type="text" id="oldName"
+               placeholder="Existing User Name">
+
+        <input type="text" id="updatedName"
+               placeholder="New User Name">
+
+        <select id="updatedRole">
+            <option value="Student">Student</option>
+            <option value="Staff">Staff</option>
+            <option value="Admin">Admin</option>
+        </select>
+
+        <button id="editBtn" onclick="editUser()">
+            Update User
+        </button>
+
+    </div>
+
+    <!-- LOGIN ACTIVITY -->
+
+    <div class="dashboard-card" id="auditSection">
+
+        <h2>Login Activity</h2>
+
+        <button onclick="viewLogs()">
+            View Login Logs
+        </button>
+
+        <div id="logList"></div>
+
+    </div>
+
+    <p id="message"></p>
+
+</div>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
